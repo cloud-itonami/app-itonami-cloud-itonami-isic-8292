@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8292
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.contractpackagingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8292")
+  (:iri-base "https://itonami.cloud/ns/contract-packaging-operations#")
+
+  (class :contract-packaging-operations/PackagingBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/batchId)
+    (:required [:contract-packaging-operations/batchId :contract-packaging-operations/productName :contract-packaging-operations/quantity :contract-packaging-operations/scheduledStart :contract-packaging-operations/scheduledEnd :contract-packaging-operations/isFoodGrade :contract-packaging-operations/isPharmaGrade :contract-packaging-operations/logId])
+    (:invariant "batchHasAtLeastOneRunLog(batch) => batch.status != 'completed'")
+    (:meaning "Enforces that every packaging batch has at least one associated production run log before completion."))
+
+  (class :contract-packaging-operations/PackagingLine
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/lineId)
+    (:required [:contract-packaging-operations/lineId :contract-packaging-operations/lineName :contract-packaging-operations/capacityPerHour :contract-packaging-operations/staffCount :contract-packaging-operations/lastCalibration :contract-packaging-operations/isOperational :contract-packaging-operations/batchId])
+    (:invariant "forall batch b : exists order o : batchConsumesSupply(b, o)")
+    (:meaning "Ensures every batch can be traced back to its material supply orders for full supply-chain transparency."))
+
+  (class :contract-packaging-operations/MaterialSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/orderId)
+    (:required [:contract-packaging-operations/orderId :contract-packaging-operations/supplierName :contract-packaging-operations/materialType :contract-packaging-operations/quantityOrdered :contract-packaging-operations/orderDate :contract-packaging-operations/expectedDelivery :contract-packaging-operations/isReceived :contract-packaging-operations/batchId])
+    (:invariant "concern.severity == 'critical' => concern.isResolved == false && concern.escalated == true")
+    (:meaning "Governs automatic escalation of quality concerns based on severity and batch type (food/pharma)."))
+
+  (class :contract-packaging-operations/QualityConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/concernId)
+    (:required [:contract-packaging-operations/concernId :contract-packaging-operations/concernType :contract-packaging-operations/severity :contract-packaging-operations/detectedAt :contract-packaging-operations/isResolved :contract-packaging-operations/resolutionNotes :contract-packaging-operations/batchId])
+    (:invariant "count(lines where operator.isActive && line.isOperational) <= 1")
+    (:meaning "Prevents a packaging operator from being assigned to more than one active line simultaneously."))
+
+  (class :contract-packaging-operations/PackagingOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/operatorId)
+    (:required [:contract-packaging-operations/operatorId :contract-packaging-operations/operatorName :contract-packaging-operations/certificationLevel :contract-packaging-operations/assignedLineId :contract-packaging-operations/shiftStart :contract-packaging-operations/isActive :contract-packaging-operations/lineId])
+    (:invariant "(batch.isFoodGrade || batch.isPharmaGrade) => exists concern c : concern.concernType == 'tamper-evidence' && concern.isResolved")
+    (:meaning "Requires that all food-grade and pharma-grade batches have tamper-evidence verification logged."))
+
+  (class :contract-packaging-operations/ProductionRunLog
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-packaging-operations/DomainGovernedArtifact])
+    (:primary-key :contract-packaging-operations/logId)
+    (:required [:contract-packaging-operations/logId :contract-packaging-operations/unitsProduced :contract-packaging-operations/downtimeMinutes :contract-packaging-operations/loggedAt :contract-packaging-operations/operatorId :contract-packaging-operations/yieldRate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A log entry recording production run/quantity data for a packaging batch, including throughput and downtime metrics."))
+
+  (relation :contract-packaging-operations/batchAssignedToLine
+    (:from :contract-packaging-operations/PackagingBatch)
+    (:to :contract-packaging-operations/PackagingLine)
+    (:foreign-key :contract-packaging-operations/batchId))
+
+  (relation :contract-packaging-operations/lineStaffedByOperator
+    (:from :contract-packaging-operations/PackagingLine)
+    (:to :contract-packaging-operations/PackagingOperator)
+    (:foreign-key :contract-packaging-operations/lineId))
+
+  (relation :contract-packaging-operations/batchConsumesSupply
+    (:from :contract-packaging-operations/PackagingBatch)
+    (:to :contract-packaging-operations/MaterialSupplyOrder)
+    (:foreign-key :contract-packaging-operations/batchId))
+
+  (relation :contract-packaging-operations/batchHasQualityConcern
+    (:from :contract-packaging-operations/PackagingBatch)
+    (:to :contract-packaging-operations/QualityConcern)
+    (:foreign-key :contract-packaging-operations/batchId))
+
+  (relation :contract-packaging-operations/runLogForBatch
+    (:from :contract-packaging-operations/ProductionRunLog)
+    (:to :contract-packaging-operations/PackagingBatch)
+    (:foreign-key :contract-packaging-operations/logId))
+
+  (action :contract-packaging-operations/create-packaging-batch
+    (:target :contract-packaging-operations/PackagingBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new packaging batch record with product, quantity, and scheduling data for a contract-packaging run."))
+
+  (action :contract-packaging-operations/flag-quality-concern
+    (:target :contract-packaging-operations/QualityConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a package-integrity, tamper-evidence, labeling-accuracy, or contamination concern against a batch."))
+
+  (action :contract-packaging-operations/log-production-run
+    (:target :contract-packaging-operations/ProductionRunLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a production run segment with units produced, downtime, and yield rate for a batch."))
+
+  (action :contract-packaging-operations/place-material-order
+    (:target :contract-packaging-operations/MaterialSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new supply order for packaging materials with a registered supplier."))
+
+  (action :contract-packaging-operations/assign-operator-to-line
+    (:target :contract-packaging-operations/PackagingOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a packaging operator to a specific packaging line for a shift."))
+
+)
