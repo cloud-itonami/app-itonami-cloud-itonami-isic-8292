@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PackagingLine } from './PackagingLine.js';
+import type { Isic8292ConceptNode } from './Isic8292ConceptNode.js';
+import type { Isic8292Receipt } from './Isic8292Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PackagingOperator {
+export namespace Isic8292SchemeEntry {
   export type PropertyKeys =
-    | 'assignedLineId'
-    | 'certificationLevel'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lineId'
-    | 'operatorId'
-    | 'operatorName'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lines: $SingleLinkAccessor<PackagingLine>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic8292ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic8292Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedLineId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly assignedLineId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace PackagingOperator {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RevisionLabel'
      */
-    readonly operatorId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'SchemeCode'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace PackagingOperator {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PackagingOperator, PackagingOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8292SchemeEntry, Isic8292SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingOperator.Props = keyof PackagingOperator.Props,
-  > = $Osdk.Instance<PackagingOperator, OPTIONS, K>;
+    K extends keyof Isic8292SchemeEntry.Props = keyof Isic8292SchemeEntry.Props,
+  > = $Osdk.Instance<Isic8292SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingOperator.Props = keyof PackagingOperator.Props,
+    K extends keyof Isic8292SchemeEntry.Props = keyof Isic8292SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PackagingOperator extends $ObjectTypeDefinition {
+export interface Isic8292SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PackagingOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic8292SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PackagingOperator.ObjectSet;
-    props: PackagingOperator.Props;
-    linksType: PackagingOperator.Links;
-    strictProps: PackagingOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'PackagingOperator';
-    description: 'A staff member or operator assigned to packaging-line scheduling and execution within the contract-packaging operation.';
-    displayName: 'Packaging Operator';
+    objectSet: Isic8292SchemeEntry.ObjectSet;
+    props: Isic8292SchemeEntry.Props;
+    linksType: Isic8292SchemeEntry.Links;
+    strictProps: Isic8292SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic8292SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-8292).';
+    displayName: 'ISIC-8292 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface PackagingOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lines: $ObjectMetadata.Link<PackagingLine, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic8292ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic8292Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedLineId'
+       *   display name: 'CanonicalParentScheme'
        */
-      assignedLineId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface PackagingOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RevisionLabel'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'SchemeCode'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'SchemeEntryId'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface PackagingOperator extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PackagingOperator';
+    rid: 'ri.Isic8292SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PackagingOperator = {
+export const Isic8292SchemeEntry = {
   type: 'object',
-  apiName: 'PackagingOperator',
+  apiName: 'Isic8292SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PackagingOperator',
+    rid: 'ri.Isic8292SchemeEntry',
   },
-} satisfies PackagingOperator & { internalDoNotUseMetadata: { rid: string } } as PackagingOperator;
+} satisfies Isic8292SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic8292SchemeEntry;
