@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PackagingBatch } from './PackagingBatch.js';
-import type { PackagingOperator } from './PackagingOperator.js';
+import type { Isic8292SchemeEntry } from './Isic8292SchemeEntry.js';
+import type { Isic8292CrosswalkEdge } from './Isic8292CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PackagingLine {
+export namespace Isic8292ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'capacityPerHour'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastCalibration'
-    | 'lineId'
-    | 'lineName'
-    | 'staffCount'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batches: $SingleLinkAccessor<PackagingBatch>;
-    readonly operators: PackagingOperator.ObjectSet;
+    readonly crosswalkEdges: Isic8292CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8292SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityPerHour'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityPerHour: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace PackagingLine {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly lineId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly staffCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace PackagingLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PackagingLine, PackagingLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8292ConceptNode, Isic8292ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingLine.Props = keyof PackagingLine.Props,
-  > = $Osdk.Instance<PackagingLine, OPTIONS, K>;
+    K extends keyof Isic8292ConceptNode.Props = keyof Isic8292ConceptNode.Props,
+  > = $Osdk.Instance<Isic8292ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingLine.Props = keyof PackagingLine.Props,
+    K extends keyof Isic8292ConceptNode.Props = keyof Isic8292ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PackagingLine extends $ObjectTypeDefinition {
+export interface Isic8292ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PackagingLine';
-  primaryKeyApiName: 'lineId';
+  apiName: 'Isic8292ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PackagingLine.ObjectSet;
-    props: PackagingLine.Props;
-    linksType: PackagingLine.Links;
-    strictProps: PackagingLine.StrictProps;
-    requiredProps: 'lineId';
-    apiName: 'PackagingLine';
-    description: 'A physical packaging line or station used for contract-packaging operations, including staffing and equipment metadata.';
-    displayName: 'Packaging Line';
+    objectSet: Isic8292ConceptNode.ObjectSet;
+    props: Isic8292ConceptNode.Props;
+    linksType: Isic8292ConceptNode.Links;
+    strictProps: Isic8292ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic8292ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-8292 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface PackagingLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batches: $ObjectMetadata.Link<PackagingBatch, false>;
-      operators: $ObjectMetadata.Link<PackagingOperator, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic8292CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8292SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityPerHour'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityPerHour: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface PackagingLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'HierarchyDepth'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'ParentConceptCode'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffCount'
+       *   display name: 'SchemeEntryId'
        */
-      staffCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface PackagingLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PackagingLine';
+    rid: 'ri.Isic8292ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PackagingLine = {
+export const Isic8292ConceptNode = {
   type: 'object',
-  apiName: 'PackagingLine',
+  apiName: 'Isic8292ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PackagingLine',
+    rid: 'ri.Isic8292ConceptNode',
   },
-} satisfies PackagingLine & { internalDoNotUseMetadata: { rid: string } } as PackagingLine;
+} satisfies Isic8292ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic8292ConceptNode;
